@@ -11,7 +11,7 @@ The full product is private, so these are only selected parts, with names change
 | [Payments](01-payments) | One payment, one eSIM, even when something fails in the middle |
 | [Provider resilience](02-provider-resilience) | What we do when the eSIM provider is slow or down |
 | [Catalog sync](03-catalog-sync) | Prices change and packages disappear, old orders stay correct |
-| [PIN lockout](04-pin-lockout) | A four-digit PIN that can't be guessed |
+| [PIN lockout](04-pin-lockout) | A short PIN that can't be guessed |
 | [Company accounts](05-company-accounts) | One person in several companies, with a different role in each |
 | [Three databases](06-three-databases) | A query that needs two of them |
 | [Two-factor login](07-two-factor-login) | A code that works only once |
