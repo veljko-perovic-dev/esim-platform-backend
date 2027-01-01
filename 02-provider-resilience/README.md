@@ -2,7 +2,7 @@
 
 All our eSIMs come from another company's API. Sometimes it's slow, sometimes it's down, and our app still has to work.
 
-Every call goes through [five Polly policies](ProviderPolicies.cs):
+Calls go through [these Polly policies](ProviderPolicies.cs):
 
 - **Timeout:** one attempt gets 30 seconds
 - **Retry:** three more attempts, with a longer pause each time
