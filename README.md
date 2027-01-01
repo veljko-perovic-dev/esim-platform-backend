@@ -20,24 +20,14 @@ The full product is private, so these are only selected parts, with names change
 ## Architecture
 
 ```mermaid
-flowchart TB
-    Clients[Mobile and web apps] --> API
-    Hooks[Payment gateways] --> API
-
-    API[API<br/>endpoints and background jobs] --> Pay[Mollie and Stripe]
-    API --> Infra
-    Pay --> Infra[Infrastructure<br/>EF Core, identity, caching]
-    Infra --> Esim[eSIM provider]
-    Infra --> App
-    Esim --> App[Application<br/>requests, validation, interfaces]
-    Esim --> Mail[Notifications]
-    Infra --> Mail
+flowchart LR
+    Apps[Mobile and web apps] --> API[API<br/>endpoints and jobs]
+    Gateways[Mollie and Stripe] -->|payment webhooks| API
+    API --> App[Application<br/>requests and interfaces]
+    API --> Infra[Infrastructure<br/>EF Core, identity, cache]
     App --> Domain[Domain<br/>entities]
-    Mail --> Domain
-
-    Infra --> Main[(Main database)]
-    Infra --> Identity[(Identity database)]
-    Infra --> Audit[(Audit database)]
+    Infra --> DB[(Three PostgreSQL<br/>databases)]
+    Infra --> Provider[eSIM provider]
 ```
 
 Clean Architecture in one application. The eSIM provider and the payment gateways have their own projects, because those are the parts that change without asking us.
@@ -45,7 +35,3 @@ Clean Architecture in one application. The eSIM provider and the payment gateway
 **Why not microservices.** The catalog sync changes countries, operators and packages in one transaction. Split into services, I would lose that and have to clean up half-finished work by hand. If something needs to scale alone, the background jobs go first.
 
 **Why FastEndpoints.** There are more than a hundred endpoints, and controllers of that size get messy. Here each endpoint is one small class. I can change or delete it without touching the others, and who may call it is written at the top.
-
-**Tests** start the whole API and call it over HTTP. Only the eSIM provider is faked, with WireMock, so nothing gets bought.
-
-**If traffic grows,** the locks, used codes and request limits move from memory to Redis. That has to happen before there is a second server. After that, the jobs get their own process.
